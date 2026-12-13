@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ hashFiles('VokalEdit.sln') != '' }}
     runs-on: windows-latest
 
     steps:
