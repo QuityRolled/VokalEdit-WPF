@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore VokalEdit.sln
+
+      - name: Build
+        run: dotnet build VokalEdit.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test tests/VokalEdit.Tests/VokalEdit.Tests.csproj -c Release --no-build
+
+      - name: Publish
+        run: dotnet publish src/VokalEdit.App -c Release -r win-x64 --self-contained true -p:EnableWindowsTargeting=true -o dist/VokalEdit-win-x64
+
+      - name: Zip published app
+        shell: pwsh
+        run: Compress-Archive -Path "dist/VokalEdit-win-x64/*" -DestinationPath "VokalEdit-win-x64.zip" -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VokalEdit-win-x64
+          path: VokalEdit-win-x64.zip
+          if-no-files-found: error
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: VokalEdit-win-x64.zip

@@ -1,0 +1,35 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+TestResults/
+
+# Visual Studio and user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Test and coverage output
+*.trx
+*.coverage
+coverage/
+*.coverlet.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Local research files
+.research/
+
+# Large runtime model. VokalEdit downloads this model when needed.
+src/VokalEdit.App/models/crepe/crepe_onnx_full.onnx
+*.download
+
+# OS files
+.DS_Store
+Thumbs.db
