@@ -1,0 +1,21 @@
+VokalEdit model files
+
+CREPE pitch model
+  File: crepe/crepe_onnx_full.onnx (88,984,790 bytes, about 89 MB)
+  Source: https://huggingface.co/UAI-Software/crepe-onnx
+  Original: https://github.com/marl/crepe
+  Licence: MIT
+
+Spotify Basic Pitch note model
+  File: basic-pitch/nmp.onnx (230,444 bytes, about 230 KB)
+  Source: https://huggingface.co/AEmotionStudio/basic-pitch-onnx-models
+  Original: https://github.com/spotify/basic-pitch
+  Licence: Apache-2.0
+
+ONNX Runtime and DirectML
+  https://github.com/microsoft/onnxruntime
+  Licence: MIT
+
+NAudio
+  https://github.com/naudio/NAudio
+  Licence: MIT
