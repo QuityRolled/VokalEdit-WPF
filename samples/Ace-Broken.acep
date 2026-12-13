@@ -1,0 +1,38 @@
+﻿{
+  "version": 9,
+  "beatsPerBar": 4,
+  "tempos": [
+    {
+      "bpm": 120,
+      "position": 0
+    }
+  ],
+  "timeSignatures": [
+    {
+      "barPos": 0,
+      "numerator": 4,
+      "denominator": 4
+    }
+  ],
+  "tracks": [
+    {
+      "type": "sing",
+      "name": "Broken",
+      "patterns": [
+        {
+          "pos": 0,
+          "dur": 480,
+          "clipPos": 0,
+          "clipDur": 480,
+          "notes": [
+            {
+              "dur": 480,
+              "pitch": 60,
+              "lyric": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

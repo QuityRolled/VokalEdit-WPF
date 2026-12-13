@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VsqFileEx unknownRoot="keep">
+  <Master><PreMeasure>0</PreMeasure><UnknownMaster>keep</UnknownMaster></Master>
+  <TempoTable><TempoTableEntry><Clock>0</Clock><Tempo>625000</Tempo><UnknownTempo>keep</UnknownTempo></TempoTableEntry></TempoTable>
+  <TimesigTable><TimeSigTableEntry><Clock>0</Clock><BarCount>0</BarCount><Numerator>3</Numerator><Denominator>4</Denominator><UnknownSig>keep</UnknownSig></TimeSigTableEntry></TimesigTable>
+  <Track>
+    <VsqTrack/>
+    <VsqTrack><MetaText><Common><Name>Lead</Name><Version>UnknownVersion</Version><UnknownCommon>keep</UnknownCommon></Common>
+      <Events><Events>
+        <VsqEvent><Clock>0</Clock><ID><type>Singer</type><IconHandle><IDS>Singer-A</IDS></IconHandle></ID><UnknownEvent>keep</UnknownEvent></VsqEvent>
+        <VsqEvent><Clock>480</Clock><ID><type>Anote</type><Note>60</Note><Length>480</Length><LyricHandle><L0><Phrase>la</Phrase><UnknownLyric>keep</UnknownLyric></L0></LyricHandle><UnknownID>keep</UnknownID></ID></VsqEvent>
+      </Events></Events>
+    </MetaText></VsqTrack>
+  </Track>
+  <UnknownTail><Item>keep</Item></UnknownTail>
+</VsqFileEx>

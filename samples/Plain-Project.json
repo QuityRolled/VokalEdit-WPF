@@ -1,0 +1,198 @@
+{
+  "version": 110,
+  "time": {
+    "meter": [
+      {
+        "index": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "tempo": [
+      {
+        "position": 0,
+        "beatPerMinute": 96
+      },
+      {
+        "position": 8467200000,
+        "beatPerMinute": 104
+      }
+    ]
+  },
+  "library": [],
+  "tracks": [
+    {
+      "name": "Lead Vocal",
+      "dispColor": "#FF6B6B",
+      "dispOrder": 0,
+      "renderEnabled": true,
+      "mixer": {
+        "gain": -3,
+        "pan": 0,
+        "mute": false,
+        "solo": false
+      },
+      "unknownTrackField": [
+        1,
+        2,
+        3
+      ],
+      "mainRef": {
+        "groupID": "ballad-1",
+        "blickOffset": 0,
+        "pitchOffset": 0,
+        "database": {
+          "name": "Example Voice",
+          "language": "japanese"
+        }
+      },
+      "mainGroup": {
+        "name": "Verse",
+        "uuid": "ballad-1",
+        "notes": [
+          {
+            "onset": 0,
+            "duration": 705600000,
+            "pitch": 60,
+            "lyrics": "mer",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 705600000,
+            "duration": 705600000,
+            "pitch": 62,
+            "lyrics": "ha",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 1411200000,
+            "duration": 705600000,
+            "pitch": 64,
+            "lyrics": "ba",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 2116800000,
+            "duration": 705600000,
+            "pitch": 67,
+            "lyrics": "lar",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 2822400000,
+            "duration": 705600000,
+            "pitch": 69,
+            "lyrics": "gö",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 3528000000,
+            "duration": 705600000,
+            "pitch": 67,
+            "lyrics": "nül",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 4233600000,
+            "duration": 705600000,
+            "pitch": 64,
+            "lyrics": "den",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          },
+          {
+            "onset": 4939200000,
+            "duration": 1411200000,
+            "pitch": 62,
+            "lyrics": "de",
+            "phonemes": "",
+            "musicalType": "singing",
+            "attributes": {
+              "tF0Left": 0.04,
+              "tF0Right": 0.04
+            }
+          }
+        ],
+        "parameters": {
+          "pitchDelta": {
+            "mode": "linear",
+            "points": [
+              0,
+              0,
+              1411200000,
+              -50,
+              2116800000,
+              0,
+              2822400000,
+              80,
+              4939200000,
+              0
+            ]
+          },
+          "loudness": {
+            "mode": "linear",
+            "points": [
+              0,
+              0,
+              2822400000,
+              2
+            ]
+          }
+        }
+      },
+      "parameters": {
+        "pitchDelta": {
+          "mode": "linear",
+          "points": [
+            0,
+            0,
+            5644800000,
+            -20
+          ]
+        }
+      }
+    }
+  ],
+  "renderConfig": {
+    "destination": "C:/out",
+    "fileName": "ballad.wav"
+  },
+  "customVendorTag": {
+    "keep": true,
+    "why": "plain json copy"
+  }
+}

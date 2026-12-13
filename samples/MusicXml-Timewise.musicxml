@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-timewise version="4.0">
+  <part-list><score-part id="P1"><part-name>Timewise Voice</part-name></score-part></part-list>
+  <measure number="1">
+    <attributes><divisions>480</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+    <part id="P1">
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>480</duration>
+        <lyric><syllabic>single</syllabic><text>time</text></lyric></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>480</duration>
+        <lyric><syllabic>single</syllabic><text>wise</text></lyric></note>
+    </part>
+  </measure>
+  <measure number="2">
+    <part id="P1">
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>960</duration>
+        <lyric><syllabic>single</syllabic><text>score</text></lyric></note>
+    </part>
+  </measure>
+</score-timewise>

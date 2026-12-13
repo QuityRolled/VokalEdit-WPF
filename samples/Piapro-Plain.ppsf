@@ -1,0 +1,34 @@
+﻿{
+  "ppsf": {
+    "app_ver": "3.0.0.0",
+    "ppsf_ver": "2.0",
+    "project": {
+      "tempo": {
+        "const": 900000,
+        "sequence": [],
+        "use_sequence": false
+      },
+      "meter": {
+        "const": {
+          "nume": 3,
+          "denomi": 4
+        },
+        "use_sequence": false
+      },
+      "dvl_track": [
+        {
+          "name": "Plain",
+          "events": [
+            {
+              "pos": 0,
+              "length": 480,
+              "note_number": 65,
+              "lyric": "pa",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
