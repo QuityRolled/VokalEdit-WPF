@@ -8,8 +8,8 @@ using VokalEdit.Core.Synth;
 namespace VokalEdit.App;
 
 /// <summary>
-/// The Ses bankları page: shared models, voice banks, phoneme data, thread
-/// count, device choice and one Render action.
+/// The Ses bankları page: shared models root, voice banks, phoneme data,
+/// threads, device and one Render action.
 /// </summary>
 public partial class SynthBanksWindow : Window
 {
@@ -55,6 +55,7 @@ public partial class SynthBanksWindow : Window
             _loading = false;
         }
 
+        TryFindModelsRoot(notify: false);
         UpdateModelsStatus();
         UpdatePhonemeStatus();
         UpdateEngineStatus();
@@ -79,30 +80,51 @@ public partial class SynthBanksWindow : Window
         }
     }
 
-    private void UpdateModelsStatus()
+    /// <summary>
+    /// Fills the models root from the selected bank or the SynthV folder when
+    /// the saved one is empty or wrong.
+    /// </summary>
+    private void TryFindModelsRoot(bool notify)
     {
-        if (string.IsNullOrWhiteSpace(_settings.ModelsRoot) || !Directory.Exists(_settings.ModelsRoot))
+        if (SharedModelLocator.LooksLikeModelsRoot(_settings.ModelsRoot))
         {
-            ModelsStatusText.Text = "No models root selected. A render with a voice bank needs one.";
             return;
         }
 
-        var parts = new List<string>();
-        foreach (string role in VoiceBankScanner.ModelRoles)
+        string? bank = BankList.SelectedItem as string ?? _settings.ActiveVoiceBank();
+        string? found = SharedModelLocator.FromBankFolder(bank) ??
+                        SharedModelLocator.FromSynthVFolder(_settings.PhonemeDataFolder) ??
+                        SharedModelLocator.Find(_settings.ModelsRoot);
+
+        if (found is null)
         {
-            string folder = Path.Combine(_settings.ModelsRoot, role);
-            int count = Directory.Exists(folder)
-                ? Directory.EnumerateFiles(folder, "*.dnni", SearchOption.TopDirectoryOnly).Count()
-                : 0;
-            parts.Add($"{role} {count}");
+            if (notify)
+            {
+                RenderStatusText.Text = "No shared models folder found near this bank. Pick it above.";
+            }
+
+            return;
         }
 
-        ModelsStatusText.Text = "Model files found: " + string.Join(" · ", parts);
+        _settings.ModelsRoot = found;
+        ModelsBox.Text = found;
+        Save();
+
+        if (notify)
+        {
+            RenderStatusText.Text = "Found the shared models folder: " + found;
+        }
+    }
+
+    private void UpdateModelsStatus()
+    {
+        ModelsStatusText.Text = SharedModelLocator.Describe(_settings.ModelsRoot);
     }
 
     private void UpdatePhonemeStatus()
     {
-        PhonemeStatusText.Text = VoiceBankScanner.DescribePhonemeData(_settings.PhonemeDataFolder);
+        string line = PhonemeLocator.Describe(_settings.PhonemeDataFolder, out _);
+        PhonemeStatusText.Text = line;
     }
 
     private void UpdateEngineStatus()
@@ -147,9 +169,10 @@ public partial class SynthBanksWindow : Window
             detail.Add("format " + status.Version);
         }
 
+        // Always rebuild the line from the current scan, so an old
+        // "missing model" message disappears once the models are set.
         BankStatusText.Text = status.StatusText +
-            (detail.Count > 0 ? " · " + string.Join(" · ", detail) : string.Empty) +
-            (status.Kind == VoiceBankKind.NofsContainer ? " · " + status.Path : string.Empty);
+            (detail.Count > 0 ? " · " + string.Join(" · ", detail) : string.Empty);
     }
 
     private void BankList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -163,8 +186,23 @@ public partial class SynthBanksWindow : Window
         {
             _settings.SelectedBank = path;
             Save();
+            TryFindModelsRoot(notify: false);
+            UpdateModelsStatus();
         }
 
+        UpdateBankStatus();
+    }
+
+    private void ModelsBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _settings.ModelsRoot = ModelsBox.Text.Trim();
+        Save();
+        UpdateModelsStatus();
         UpdateBankStatus();
     }
 
@@ -172,7 +210,7 @@ public partial class SynthBanksWindow : Window
     {
         var dialog = new OpenFolderDialog
         {
-            Title = "Pick the shared engine models root",
+            Title = "Pick the shared engine models folder",
             InitialDirectory = Directory.Exists(_settings.ModelsRoot) ? _settings.ModelsRoot : string.Empty
         };
 
@@ -181,9 +219,20 @@ public partial class SynthBanksWindow : Window
             return;
         }
 
-        _settings.ModelsRoot = dialog.FolderName;
-        ModelsBox.Text = _settings.ModelsRoot;
+        string? resolved = SharedModelLocator.Find(dialog.FolderName) ?? dialog.FolderName;
+        _settings.ModelsRoot = resolved;
+        ModelsBox.Text = resolved;
         Save();
+        UpdateModelsStatus();
+        UpdateBankStatus();
+        RenderStatusText.Text = SharedModelLocator.LooksLikeModelsRoot(resolved)
+            ? "Shared models folder set."
+            : "That folder has no acoustic, duration, f0 or vocoder models. Pick the folder that holds them.";
+    }
+
+    private void DetectModels_Click(object sender, RoutedEventArgs e)
+    {
+        TryFindModelsRoot(notify: true);
         UpdateModelsStatus();
         UpdateBankStatus();
     }
@@ -227,6 +276,8 @@ public partial class SynthBanksWindow : Window
 
         _settings.SelectedBank = BankList.SelectedItem as string ?? string.Empty;
         Save();
+        TryFindModelsRoot(notify: true);
+        UpdateModelsStatus();
         UpdateBankStatus();
     }
 
@@ -247,17 +298,32 @@ public partial class SynthBanksWindow : Window
     private void Rescan_Click(object sender, RoutedEventArgs e)
     {
         Save();
+        TryFindModelsRoot(notify: false);
         UpdateModelsStatus();
         UpdatePhonemeStatus();
+        UpdateEngineStatus();
         UpdateBankStatus();
-        RenderStatusText.Text = "Rescanned the selected bank.";
+        RenderStatusText.Text = "Rescanned. The status lines above are fresh.";
+    }
+
+    private void PhonemeBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _settings.PhonemeDataFolder = PhonemeBox.Text.Trim();
+        Save();
+        UpdatePhonemeStatus();
+        UpdateBankStatus();
     }
 
     private void BrowsePhoneme_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFolderDialog
         {
-            Title = "Pick the SynthV folder or a clf-data / clf-data2 folder",
+            Title = "Pick the SynthV resources folder or a phoneme folder",
             InitialDirectory = Directory.Exists(_settings.PhonemeDataFolder) ? _settings.PhonemeDataFolder : string.Empty
         };
 
@@ -269,7 +335,10 @@ public partial class SynthBanksWindow : Window
         _settings.PhonemeDataFolder = dialog.FolderName;
         PhonemeBox.Text = _settings.PhonemeDataFolder;
         Save();
+        TryFindModelsRoot(notify: false);
+        UpdateModelsStatus();
         UpdatePhonemeStatus();
+        UpdateBankStatus();
     }
 
     private void Threads_TextChanged(object sender, TextChangedEventArgs e)
@@ -304,15 +373,11 @@ public partial class SynthBanksWindow : Window
     private async void Render_Click(object sender, RoutedEventArgs e)
     {
         Save();
+        TryFindModelsRoot(notify: false);
 
         if (_settings.ActiveVoiceBank() is null)
         {
-            MessageBox.Show(
-                this,
-                "Add a voice bank folder first.",
-                "Ses bankları",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            RenderStatusText.Text = "Add a voice bank folder first.";
             return;
         }
 
@@ -335,19 +400,16 @@ public partial class SynthBanksWindow : Window
 
         if (!result.Ok)
         {
+            // The full message goes in the status line, not a large dialog.
             RenderStatusText.Text = result.Error ?? "The render failed.";
-            MessageBox.Show(
-                this,
-                result.Error ?? "The render failed.",
-                "Ses bankları",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
+            UpdateBankStatus();
             return;
         }
 
         string warnings = result.Warnings.Count > 0 ? " · " + string.Join(" ", result.Warnings) : string.Empty;
         RenderStatusText.Text =
             $"Wrote {result.SampleCount} samples ({result.DurationSeconds:0.00} s) in {result.RenderTimeMs} ms · {result.Engine}{warnings}";
+        UpdateBankStatus();
     }
 
     private void Close_Click(object sender, RoutedEventArgs e)
