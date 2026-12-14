@@ -28,38 +28,16 @@ https://github.com/microsoft/onnxruntime
 Microsoft DirectML
 Copyright Microsoft Corporation
 Licence: MIT
-https://github.com/microsoft/DirectML
 
-CREPE pitch model and ONNX export
-Original model: MIT, https://github.com/marl/crepe
-ONNX export: https://huggingface.co/UAI-Software/crepe-onnx
-The model is downloaded at runtime and is not stored in this repository.
+RynthVX (voice bank and synthesis engine code used by src/vokaledit-synth)
+Copyright (c) 2026 rynthvx
+Licence: MIT
+https://github.com/ItsPoofy/rynthvx
 
-Spotify Basic Pitch note model
-Copyright Spotify AB
-Licence: Apache-2.0
-https://github.com/spotify/basic-pitch
-ONNX model: https://huggingface.co/AEmotionStudio/basic-pitch-onnx-models
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The full MIT text for RynthVX is in src/vokaledit-synth/LICENSE-RYNTHVX and is
+copied next to the app as LICENSE-RYNTHVX.txt. Only the library code is used:
+the RynthVX application, its GUI, its VST3/ARA2 crates and its executable are
+not part of VokalEdit.
 
 The Apache-2.0 licence for Spotify Basic Pitch is available at:
 https://github.com/spotify/basic-pitch/blob/main/LICENSE

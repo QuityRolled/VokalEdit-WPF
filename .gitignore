@@ -4,6 +4,8 @@ obj/
 dist/
 publish/
 TestResults/
+# Rust build output (src/vokaledit-synth)
+target/
 
 # Visual Studio and user files
 .vs/

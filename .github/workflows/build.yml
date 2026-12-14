@@ -24,8 +24,21 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
       - name: Restore
         run: dotnet restore VokalEdit.sln
+
+      - name: Test the synthesis library
+        working-directory: src/vokaledit-synth
+        run: cargo test --release --target x86_64-pc-windows-msvc
+
+      - name: Build the synthesis library
+        working-directory: src/vokaledit-synth
+        run: cargo build --release --target x86_64-pc-windows-msvc
 
       - name: Build
         run: dotnet build VokalEdit.sln -c Release --no-restore
@@ -35,6 +48,16 @@ jobs:
 
       - name: Publish
         run: dotnet publish src/VokalEdit.App -c Release -r win-x64 --self-contained true -p:EnableWindowsTargeting=true -o dist/VokalEdit-win-x64
+
+      - name: Copy the synthesis DLL next to the app
+        shell: pwsh
+        run: |
+          $dll = "src/vokaledit-synth/target/x86_64-pc-windows-msvc/release/vokaledit_synth.dll"
+          if (-not (Test-Path $dll)) { throw "The synthesis DLL was not built: $dll" }
+          Copy-Item $dll "dist/VokalEdit-win-x64/vokaledit_synth.dll" -Force
+          if (Test-Path "src/vokaledit-synth/LICENSE-RYNTHVX") {
+            Copy-Item "src/vokaledit-synth/LICENSE-RYNTHVX" "dist/VokalEdit-win-x64/LICENSE-RYNTHVX.txt" -Force
+          }
 
       - name: Zip published app
         shell: pwsh
