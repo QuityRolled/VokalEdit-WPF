@@ -37,7 +37,7 @@ public sealed class SynthRenderService
         var options = new SynthRenderOptions
         {
             VoiceBankPath = bank,
-            ModelsRoot = settings.ModelsRoot,
+            ModelsRoot = ResolveModelsRoot(settings, bank),
             PhonemeDataFolder = settings.PhonemeDataFolder,
             SampleRate = PulseSynth.DefaultSampleRate,
             Threads = settings.Threads,
@@ -45,6 +45,25 @@ public sealed class SynthRenderService
         };
 
         return _native.Render(song, options);
+    }
+
+    /// <summary>
+    /// Returns the folder that really holds the shared models. An empty or
+    /// wrong setting (for example the bank folder) is corrected here, so the
+    /// engine never looks for models under the bank.
+    /// </summary>
+    public static string? ResolveModelsRoot(SynthSettings settings, string? bank)
+    {
+        if (SharedModelLocator.LooksLikeModelsRoot(settings.ModelsRoot))
+        {
+            return settings.ModelsRoot;
+        }
+
+        string? found = SharedModelLocator.FromBankFolder(bank) ??
+                        SharedModelLocator.Find(settings.ModelsRoot) ??
+                        SharedModelLocator.FromSynthVFolder(settings.PhonemeDataFolder);
+
+        return found ?? settings.ModelsRoot;
     }
 
     /// <summary>Renders for playback, with the pulse synth as the fallback.</summary>
@@ -63,7 +82,7 @@ public sealed class SynthRenderService
                 var options = new SynthRenderOptions
                 {
                     VoiceBankPath = bank,
-                    ModelsRoot = settings.ModelsRoot,
+                    ModelsRoot = ResolveModelsRoot(settings, bank),
                     PhonemeDataFolder = settings.PhonemeDataFolder,
                     SampleRate = PulseSynth.DefaultSampleRate,
                     Threads = settings.Threads,
