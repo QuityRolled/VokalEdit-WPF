@@ -150,7 +150,7 @@ public class SynthEngineTests
         Directory.CreateDirectory(clf);
         File.WriteAllText(Path.Combine(clf, "japanese-romaji-phones.txt"), "a");
 
-        string line = VoiceBankScanner.DescribePhonemeData(clf, out string? dataFolder);
+        string line = PhonemeLocator.Describe(clf, out string? dataFolder);
 
         Assert.Equal(clf, dataFolder);
         Assert.Contains("Found phoneme data", line);
