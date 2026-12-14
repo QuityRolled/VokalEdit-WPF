@@ -1,0 +1,149 @@
+﻿{
+  "VersionOfAppFileSaved": "1.9.2.0",
+  "Resolution": 960,
+  "TSSolution": {
+    "Tracks": [
+      {
+        "Track": [
+          {
+            "Name": "Lead",
+            "Type": 0,
+            "Volume": 0,
+            "Pan": 0,
+            "PluginData": {
+              "StateInformation": {
+                "VoiceInformation": [
+                  {
+                    "CharacterName": "Sato",
+                    "Language": "ja_JP"
+                  }
+                ],
+                "Song": [
+                  {
+                    "Tempo": [
+                      {
+                        "Sound": [
+                          {
+                            "Clock": 0,
+                            "Tempo": 120
+                          }
+                        ]
+                      }
+                    ],
+                    "Beat": [
+                      {
+                        "Time": [
+                          {
+                            "Clock": 0,
+                            "Beats": 4,
+                            "BeatType": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "Score": [
+                      {
+                        "Note": [
+                          {
+                            "Clock": 960,
+                            "Duration": 960,
+                            "PitchStep": 0,
+                            "PitchOctave": 4,
+                            "Lyric": "ら",
+                            "Phoneme": "4 a",
+                            "CustomNote": "keep-note"
+                          },
+                          {
+                            "Clock": 1920,
+                            "Duration": 960,
+                            "PitchStep": 2,
+                            "PitchOctave": 4,
+                            "Lyric": "らら",
+                            "Phoneme": "4 a"
+                          },
+                          {
+                            "Clock": 2880,
+                            "Duration": 960,
+                            "PitchStep": 4,
+                            "PitchOctave": 4,
+                            "Lyric": "る",
+                            "Phoneme": "4 u"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "CustomTrack": "keep-track"
+          }
+        ]
+      },
+      {
+        "Track": [
+          {
+            "Name": "Harmony",
+            "Type": 0,
+            "Volume": 0,
+            "Pan": 0,
+            "PluginData": {
+              "StateInformation": {
+                "VoiceInformation": [
+                  {
+                    "CharacterName": "Yuka",
+                    "Language": "ja_JP"
+                  }
+                ],
+                "Song": [
+                  {
+                    "Tempo": [
+                      {
+                        "Sound": [
+                          {
+                            "Clock": 0,
+                            "Tempo": 120
+                          }
+                        ]
+                      }
+                    ],
+                    "Beat": [
+                      {
+                        "Time": [
+                          {
+                            "Clock": 0,
+                            "Beats": 4,
+                            "BeatType": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "Score": [
+                      {
+                        "Note": [
+                          {
+                            "Clock": 0,
+                            "Duration": 960,
+                            "PitchStep": 5,
+                            "PitchOctave": 3,
+                            "Lyric": "は",
+                            "Phoneme": "h a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "CustomTrack": "keep-track"
+          }
+        ]
+      }
+    ],
+    "CustomRoot": {
+      "keep": true
+    }
+  },
+  "CustomContainer": "keep-container"
+}

@@ -1,0 +1,94 @@
+{
+  "version": 7,
+  "unknownRoot": {
+    "order": [
+      "keep",
+      "me"
+    ],
+    "value": 42
+  },
+  "tempos": [
+    {
+      "pos": 0,
+      "bpm": 96
+    },
+    {
+      "pos": 1920,
+      "bpm": 120
+    }
+  ],
+  "timeSignatures": [
+    {
+      "barIndex": 0,
+      "numerator": 3,
+      "denominator": 4
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Lead",
+      "unknownTrack": "keep",
+      "parts": [
+        {
+          "type": "midi",
+          "pos": 480,
+          "voice": {
+            "id": "Singer-A",
+            "unknownVoice": 1
+          },
+          "unknownPart": {
+            "x": 1
+          },
+          "notes": [
+            {
+              "pos": 0,
+              "dur": 480,
+              "pitch": 60,
+              "lyric": "la",
+              "pronunciation": "la",
+              "unknownNote": "first",
+              "phonemes": [
+                {
+                  "text": "l"
+                }
+              ]
+            },
+            {
+              "pos": 480,
+              "dur": 240,
+              "pitch": 62,
+              "lyric": "li",
+              "unknownNote": "second"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "pos": 0,
+          "path": "take.wav",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "name": "Harmony",
+      "parts": [
+        {
+          "type": "midi",
+          "pos": 0,
+          "voice": {
+            "id": "Singer-B"
+          },
+          "notes": [
+            {
+              "pos": 960,
+              "dur": 480,
+              "pitch": 55,
+              "lyric": "ha"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

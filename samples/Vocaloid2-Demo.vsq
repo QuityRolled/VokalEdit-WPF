@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<vsq xmlns="http://www.yamaha.co.jp/vocaloid/schema/vsq/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.yamaha.co.jp/vocaloid/schema/vsq/ vsq.xsd">
+  <vender>Yamaha corporation</vender>
+  <version>2.0.0.1</version>
+  <VSQVersion>VSQ3</VSQVersion>
+  <masterTrack>
+    <seqName>Vokal Edit VSQ Demo</seqName>
+    <comment>Older XML shape</comment>
+    <resolution>480</resolution>
+    <preMeasure>0</preMeasure>
+    <timeSig><posMes>0</posMes><nume>4</nume><denomi>4</denomi></timeSig>
+    <tempo><posTick>0</posTick><bpm>12000</bpm></tempo>
+  </masterTrack>
+  <vsTrack>
+    <vsTrackNo>0</vsTrackNo>
+    <trackName>Lead</trackName>
+    <comment></comment>
+    <musicalPart>
+      <posTick>0</posTick>
+      <playTime>1920</playTime>
+      <partName>Demo</partName>
+      <comment></comment>
+      <note>
+        <posTick>0</posTick>
+        <durTick>480</durTick>
+        <noteNum>60</noteNum>
+        <velocity>64</velocity>
+        <lyric>vo</lyric>
+        <phn></phn>
+      </note>
+      <note>
+        <posTick>480</posTick>
+        <durTick>480</durTick>
+        <noteNum>62</noteNum>
+        <velocity>64</velocity>
+        <lyric>kal</lyric>
+        <phn></phn>
+      </note>
+      <note>
+        <posTick>960</posTick>
+        <durTick>480</durTick>
+        <noteNum>64</noteNum>
+        <velocity>64</velocity>
+        <lyric>e</lyric>
+        <phn></phn>
+      </note>
+      <note>
+        <posTick>1440</posTick>
+        <durTick>480</durTick>
+        <noteNum>67</noteNum>
+        <velocity>64</velocity>
+        <lyric>dit</lyric>
+        <phn></phn>
+      </note>
+      <pitchBendSens>2</pitchBendSens>
+      <pitchBend>
+        <BP><pos>0</pos><val>0</val></BP>
+        <BP><pos>240</pos><val>4096</val></BP>
+        <BP><pos>480</pos><val>0</val></BP>
+      </pitchBend>
+    </musicalPart>
+  </vsTrack>
+  <aux><auxID>custom</auxID><content>old shape data</content></aux>
+</vsq>
