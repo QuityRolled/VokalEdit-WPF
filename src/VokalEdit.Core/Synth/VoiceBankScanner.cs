@@ -346,6 +346,6 @@ public static class VoiceBankScanner
             return string.Empty;
         }
 
-        return name["info.".Length..^"..nofs".Length];
+        return name["info.".Length..^(".nofs".Length - 1)];
     }
 }
