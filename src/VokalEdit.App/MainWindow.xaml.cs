@@ -19,6 +19,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private readonly AudioPlayer _audio = new();
     private readonly DispatcherTimer _timer;
     private readonly PulseSynth _synth = new();
+    private readonly SynthRenderService _renderer = new();
 
     private IEditorProject _project;
     private SongTrack? _track;
@@ -452,6 +453,15 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         Roll.InvalidateVisual();
     }
 
+    private void SynthBanks_Click(object sender, RoutedEventArgs e)
+    {
+        StopPlayback();
+        var window = new SynthBanksWindow(_project.Song) { Owner = this };
+        window.ShowDialog();
+        SetHint("Ses bankları saved. Playback uses the selected bank.");
+        Roll.Focus();
+    }
+
     private void AudioToNotes_Click(object sender, RoutedEventArgs e)
     {
         StopPlayback();
@@ -598,7 +608,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             SetHint("Rendering the pulse tone…");
 
             var song = _project.Song;
-            _rendered = await Task.Run(() => _synth.Render(song));
+            var synthSettings = new SynthSettingsStore().Load();
+            var playback = await Task.Run(() => _renderer.RenderForPlayback(song, synthSettings));
+            _rendered = playback.Audio;
 
             if (_rendered is null)
             {
@@ -609,7 +621,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             Roll.PlayheadBlicks = 0;
             _timer.Start();
             PlayButton.Content = "\u25A0  Stop";
-            SetHint($"Playing a pulse tone · {_rendered.DurationSeconds:0.0} s · {_project.Song.TempoBpm:0.##} BPM");
+            string warning = string.IsNullOrWhiteSpace(playback.Warning) ? string.Empty : " \u00b7 " + playback.Warning;
+            SetHint($"Playing {playback.Engine} \u00b7 {_rendered.DurationSeconds:0.0} s \u00b7 {_project.Song.TempoBpm:0.##} BPM{warning}");
         }
         catch (Exception ex)
         {
