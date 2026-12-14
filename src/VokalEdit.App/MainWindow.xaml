@@ -126,6 +126,9 @@
                 <Border Width="1" Height="18" Margin="6,0" Background="{DynamicResource ControlStrokeColorDefaultBrush}" />
                 <ui:Button Content="Audio to Notes" Padding="11,5" FontSize="12" Click="AudioToNotes_Click"
                            ToolTip="Detect notes and a pitch curve from an audio file" />
+                <Border Width="1" Height="18" Margin="6,0" Background="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                <ui:Button Content="Ses bankları" Padding="11,5" FontSize="12" Click="SynthBanks_Click"
+                           ToolTip="Voice banks, engine models, phoneme data and Render" />
             </StackPanel>
             <TextBlock x:Name="HintText" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
@@ -173,7 +176,7 @@
                                 Background="{DynamicResource SubtleFillColorSecondaryBrush}">
                             <TextBlock FontSize="11" TextWrapping="Wrap" LineHeight="17"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                       Text="Playback is a simple pulse tone. This version has no voice bank and does not render vocals." />
+                                       Text="Playback uses a voice bank when one is set up on the Ses bankları page. Without a bank it falls back to the simple pulse tone." />
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
