@@ -3,48 +3,57 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="Ses bankları"
-        Width="780" Height="720"
-        MinWidth="680" MinHeight="560"
+        Width="820" Height="640"
+        MinWidth="720" MinHeight="520"
         WindowStartupLocation="CenterOwner"
-        Background="{DynamicResource ApplicationBackgroundBrush}">
+        Background="#1E1E1E">
 
     <Window.Resources>
         <Style x:Key="SectionTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="10.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="0,0,0,6" />
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="#8A8A8A" />
         </Style>
         <Style x:Key="Body" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Foreground" Value="#E4E4E4" />
         </Style>
         <Style x:Key="Muted" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="#9A9A9A" />
         </Style>
         <Style x:Key="SettingBox" TargetType="TextBox">
-            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            <Setter Property="Background" Value="#262626" />
+            <Setter Property="Foreground" Value="#E4E4E4" />
+            <Setter Property="BorderBrush" Value="#3A3A3A" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="7,4" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="#2C2C2C" />
+            <Setter Property="Foreground" Value="#E4E4E4" />
+            <Setter Property="BorderBrush" Value="#3A3A3A" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="14" />
-            <Setter Property="Margin" Value="0,0,0,12" />
-            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Background" Value="#232323" />
+            <Setter Property="BorderBrush" Value="#333333" />
             <Setter Property="BorderThickness" Value="1" />
         </Style>
     </Window.Resources>
 
-    <Grid Margin="18">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -52,10 +61,9 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="Ses bankları" FontSize="20" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-            <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
-                       Text="Choose the shared engine models, the voice banks and the phoneme data. Nothing here is copied into the app folder: the synth reads the paths you pick." />
+            <TextBlock Text="Ses bankları" FontSize="18" FontWeight="SemiBold" Foreground="#F2F2F2" />
+            <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0"
+                       Text="The synth reads these folders. Nothing is copied into the app folder." />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -63,16 +71,20 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="SHARED ENGINE MODELS" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8"
-                                   Text="One folder with acoustic, duration, f0 and vocoder subfolders. Each subfolder holds &lt;hash&gt;.dnni files." />
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,6"
+                                   Text="One folder with acoustic, duration, f0 and vocoder subfolders. Paste a path or browse." />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="ModelsBox" Style="{StaticResource SettingBox}" IsReadOnly="True" />
-                            <ui:Button Grid.Column="1" Content="Browse…" Margin="8,0,0,0" Padding="12,5" FontSize="12"
-                                       Click="BrowseModels_Click" />
+                            <TextBox x:Name="ModelsBox" Style="{StaticResource SettingBox}"
+                                     TextChanged="ModelsBox_TextChanged" />
+                            <Button Grid.Column="1" Content="Browse…" Margin="6,0,0,0"
+                                    Style="{StaticResource FlatButton}" Click="BrowseModels_Click" />
+                            <Button Grid.Column="2" Content="Detect" Margin="6,0,0,0"
+                                    Style="{StaticResource FlatButton}" Click="DetectModels_Click" />
                         </Grid>
                         <TextBlock x:Name="ModelsStatusText" Style="{StaticResource Muted}" Margin="0,6,0,0" />
                     </StackPanel>
@@ -81,41 +93,35 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="VOICE BANKS" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8"
-                                   Text="Add the folders that hold info.&lt;version&gt;.nofs profiles. SV1, SV2 and Flat banks are accepted." />
-                        <ListBox x:Name="BankList" Height="132" FontSize="12"
+                        <ListBox x:Name="BankList" Height="120" FontSize="12"
                                  SelectionChanged="BankList_SelectionChanged"
-                                 Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                                 BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                 Background="#262626" Foreground="#E4E4E4"
+                                 BorderBrush="#3A3A3A" />
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                            <ui:Button Content="Add folder…" Padding="12,5" FontSize="12" Click="AddBank_Click" />
-                            <ui:Button Content="Remove" Padding="12,5" FontSize="12" Margin="6,0,0,0" Click="RemoveBank_Click" />
-                            <ui:Button Content="Rescan" Padding="12,5" FontSize="12" Margin="6,0,0,0" Click="Rescan_Click" />
+                            <Button Content="Add folder…" Style="{StaticResource FlatButton}" Click="AddBank_Click" />
+                            <Button Content="Remove" Margin="6,0,0,0" Style="{StaticResource FlatButton}" Click="RemoveBank_Click" />
+                            <Button Content="Rescan" Margin="6,0,0,0" Style="{StaticResource FlatButton}" Click="Rescan_Click" />
                         </StackPanel>
-                        <Border CornerRadius="6" Padding="10" Margin="0,10,0,0"
-                                Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                            <StackPanel>
-                                <TextBlock x:Name="BankNameText" Style="{StaticResource Body}" FontWeight="SemiBold"
-                                           Text="No bank selected" />
-                                <TextBlock x:Name="BankStatusText" Style="{StaticResource Muted}" Margin="0,4,0,0" />
-                            </StackPanel>
-                        </Border>
+                        <TextBlock x:Name="BankNameText" Style="{StaticResource Body}" FontWeight="SemiBold"
+                                   Margin="0,10,0,0" Text="No bank selected" />
+                        <TextBlock x:Name="BankStatusText" Style="{StaticResource Muted}" Margin="0,3,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="PHONEME DATA" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8"
-                                   Text="The clf-data (SV1) or clf-data2 (SV2) folder, normally under the SynthV resources folder. Pointing at the SynthV install folder works too." />
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,6"
+                                   Text="Pick the SynthV resources folder, its parent, or the clf-data / clf-data2 folder itself." />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="PhonemeBox" Style="{StaticResource SettingBox}" IsReadOnly="True" />
-                            <ui:Button Grid.Column="1" Content="Browse…" Margin="8,0,0,0" Padding="12,5" FontSize="12"
-                                       Click="BrowsePhoneme_Click" />
+                            <TextBox x:Name="PhonemeBox" Style="{StaticResource SettingBox}"
+                                     TextChanged="PhonemeBox_TextChanged" />
+                            <Button Grid.Column="1" Content="Browse…" Margin="6,0,0,0"
+                                    Style="{StaticResource FlatButton}" Click="BrowsePhoneme_Click" />
                         </Grid>
                         <TextBlock x:Name="PhonemeStatusText" Style="{StaticResource Muted}" Margin="0,6,0,0" />
                     </StackPanel>
@@ -124,7 +130,7 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="SYNTHESIS" Style="{StaticResource SectionTitle}" />
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
@@ -133,11 +139,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Threads" Style="{StaticResource Body}" VerticalAlignment="Center" />
-                            <TextBox x:Name="ThreadsBox" Grid.Column="1" Width="64" Margin="10,0,0,0"
+                            <TextBox x:Name="ThreadsBox" Grid.Column="1" Width="58" Margin="8,0,0,0"
                                      Style="{StaticResource SettingBox}" TextChanged="Threads_TextChanged" />
-                            <TextBlock Text="Device" Style="{StaticResource Body}" Grid.Column="3"
-                                       VerticalAlignment="Center" Margin="0,0,10,0" />
-                            <ComboBox x:Name="DeviceBox" Grid.Column="4" Width="190" FontSize="12"
+                            <TextBlock Text="Device" Grid.Column="3" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox x:Name="DeviceBox" Grid.Column="4" Width="170" FontSize="12"
                                       SelectionChanged="Device_SelectionChanged">
                                 <ComboBoxItem Content="CPU" />
                                 <ComboBoxItem Content="GPU (not ready yet)" IsEnabled="False" />
@@ -156,10 +162,11 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="RenderStatusText" Style="{StaticResource Muted}" VerticalAlignment="Center"
-                       Margin="0,0,12,0" Text="Render writes a 16-bit WAV from the open project." />
-            <ui:Button Grid.Column="1" Content="Render WAV…" Padding="16,7" FontSize="12" Margin="0,0,8,0"
-                       Click="Render_Click" />
-            <ui:Button Grid.Column="2" Content="Close" Padding="16,7" FontSize="12" Click="Close_Click" />
+                       Margin="0,0,10,0" Text="Render writes a 16-bit WAV from the open project." />
+            <Button Grid.Column="1" Content="Render WAV…" Padding="14,6" Margin="0,0,6,0"
+                    Style="{StaticResource FlatButton}" Click="Render_Click" />
+            <Button Grid.Column="2" Content="Close" Padding="14,6"
+                    Style="{StaticResource FlatButton}" Click="Close_Click" />
         </Grid>
     </Grid>
 </Window>
