@@ -98,10 +98,9 @@ jobs:
           body: |
             Windows x64 self-contained build of VokalEdit.
 
-            The zip holds the complete app. VokalEdit.exe alone needs the files next to it, so prefer the zip.
+            The zip holds the complete app: unpack it and run VokalEdit.exe from the folder.
             vokaledit_synth.dll sits next to VokalEdit.exe in the zip.
 
             VokalEdit is at an early stage. Voice synthesis is not complete yet.
           files: |
             VokalEdit-win-x64.zip
-            dist/VokalEdit-win-x64/VokalEdit.exe
