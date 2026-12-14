@@ -123,6 +123,42 @@ public class SynthEngineTests
     }
 
     [Fact]
+    public void Shared_models_are_found_above_a_bank_folder()
+    {
+        string root = TempFolder();
+        string models = Path.Combine(root, "models");
+        Directory.CreateDirectory(Path.Combine(models, "acoustic"));
+        Directory.CreateDirectory(Path.Combine(models, "f0"));
+        File.WriteAllText(Path.Combine(models, "acoustic", "a.dnni"), "x");
+        string bank = Path.Combine(root, "databases", "Kasane Teto");
+        Directory.CreateDirectory(bank);
+
+        string? found = SharedModelLocator.FromBankFolder(bank);
+
+        Assert.Equal(models, found);
+        Assert.True(SharedModelLocator.LooksLikeModelsRoot(models));
+        Assert.Equal(models, SharedModelLocator.FromBankFolder(Path.Combine(root, "databases")));
+
+        Directory.Delete(root, true);
+    }
+
+    [Fact]
+    public void Phoneme_detection_accepts_the_clf_data_folder_itself()
+    {
+        string root = TempFolder();
+        string clf = Path.Combine(root, "clf-data");
+        Directory.CreateDirectory(clf);
+        File.WriteAllText(Path.Combine(clf, "japanese-romaji-phones.txt"), "a");
+
+        string line = VoiceBankScanner.DescribePhonemeData(clf, out string? dataFolder);
+
+        Assert.Equal(clf, dataFolder);
+        Assert.Contains("Found phoneme data", line);
+
+        Directory.Delete(root, true);
+    }
+
+    [Fact]
     public void Wav_reader_reads_16_bit_mono_samples()
     {
         string path = Path.Combine(Path.GetTempPath(), "vokaledit-wav-" + Guid.NewGuid().ToString("N") + ".wav");
