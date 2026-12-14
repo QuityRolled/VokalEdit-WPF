@@ -36,6 +36,18 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+    <!-- The Rust synthesis library is built by CI; a local release build is used when it exists. -->
+    <Content Include="..\..\src\vokaledit-synth\target\release\vokaledit_synth.dll"
+             Link="vokaledit_synth.dll"
+             Condition="Exists('..\..\src\vokaledit-synth\target\release\vokaledit_synth.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\src\vokaledit-synth\LICENSE-RYNTHVX" Link="LICENSE-RYNTHVX.txt"
+             Condition="Exists('..\..\src\vokaledit-synth\LICENSE-RYNTHVX')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
