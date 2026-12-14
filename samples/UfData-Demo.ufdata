@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "project": {
+    "name": "UtaFormatix Demo",
+    "tracks": [
+      {
+        "name": "Lead",
+        "notes": [
+          {
+            "key": 60,
+            "tickOn": 0,
+            "tickOff": 480,
+            "lyric": "あ",
+            "phoneme": "a"
+          },
+          {
+            "key": 62,
+            "tickOn": 480,
+            "tickOff": 960,
+            "lyric": "い",
+            "phoneme": null
+          },
+          {
+            "key": 64,
+            "tickOn": 960,
+            "tickOff": 1440,
+            "lyric": "う",
+            "phoneme": null
+          }
+        ],
+        "x_track": "keep-track"
+      }
+    ],
+    "timeSignatures": [
+      {
+        "measurePosition": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "tempos": [
+      {
+        "tickPosition": 0,
+        "bpm": 120
+      },
+      {
+        "tickPosition": 1920,
+        "bpm": 100
+      }
+    ],
+    "measurePrefix": 0,
+    "x_project": "keep-project"
+  }
+}

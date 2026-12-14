@@ -1,0 +1,35 @@
+﻿{
+  "VersionOfAppFileSaved": "1.9.2.0",
+  "TSSolution": {
+    "Tracks": [
+      {
+        "Track": [
+          {
+            "Name": "Broken",
+            "Type": 0,
+            "PluginData": {
+              "StateInformation": {
+                "Song": [
+                  {
+                    "Score": [
+                      {
+                        "Note": [
+                          {
+                            "Duration": 960,
+                            "PitchStep": 0,
+                            "PitchOctave": 4,
+                            "Lyric": "bad"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+﻿{
+  "VersionOfAppFileSaved": "2.0.0.0",
+  "tracks": [
+    {
+      "Name": "Mobile",
+      "Type": 0,
+      "PluginData": {
+        "StateInformation": {
+          "VoiceInformation": [
+            {
+              "CharacterName": "Hina"
+            }
+          ],
+          "Song": [
+            {
+              "Score": [
+                {
+                  "Note": [
+                    {
+                      "Clock": 960,
+                      "Duration": 960,
+                      "PitchStep": 9,
+                      "PitchOctave": 3,
+                      "Lyric": "も",
+                      "Phoneme": "m o"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
